@@ -1,0 +1,2480 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Optimization -->
+    <title>NawIA - Software Clínico Oftalmológico Modular con Triaje IA</title>
+    <meta name="description" content="Moderniza tu clínica oftalmológica con NawIA. Software clínico modular, expediente digital sin papeles y triaje asistido por Inteligencia Artificial para la detección temprana de patologías oculares en segundos.">
+    <meta name="keywords" content="oftalmologia, software clinico, inteligencia artificial retinografias, triaje ocular, glaucoma, cataratas, expediente digital oftalmologico">
+    
+    <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           VARIABLES & DESIGN SYSTEM
+           ========================================================================== */
+        :root {
+            /* Palette (Healthcare Tech Blue, Cyan Accents & Sleek Neutrals) */
+            --c-bg: #FFFFFF;
+            --c-bg-alt: #F8FAFC;
+            --c-bg-soft: #EEF2F6;
+            --c-text-main: #0F172A;
+            --c-text-muted: #475569;
+            --c-text-light: #94A3B8;
+
+            --c-primary: #0052FF;
+            --c-primary-dark: #003EB3;
+            --c-primary-light: #E0E7FF;
+            --c-secondary: #06B6D4;
+            --c-secondary-dark: #0891B2;
+            --c-secondary-light: #CFFAFE;
+            --c-success: #10B981;
+            
+            /* Dark Theme Variables for AI Section */
+            --c-dark-bg: #090D1A;
+            --c-dark-bg-alt: #0F172A;
+            --c-dark-border: rgba(255, 255, 255, 0.08);
+
+            /* Shadows & Depth */
+            --shadow-sm: 0 4px 12px rgba(0, 82, 255, 0.03);
+            --shadow-md: 0 12px 32px rgba(0, 82, 255, 0.06);
+            --shadow-lg: 0 20px 48px rgba(0, 82, 255, 0.1);
+            --shadow-float: 0 30px 60px rgba(0, 82, 255, 0.15);
+            --shadow-glow: 0 0 40px rgba(6, 182, 212, 0.25);
+
+            /* Border Radius */
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --radius-pill: 100px;
+
+            /* Transitions */
+            --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-fast: all 0.2s ease;
+        }
+
+        /* ==========================================================================
+           RESET & GLOBALS
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--c-text-main);
+            font-weight: 700;
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            background-color: var(--c-bg);
+            color: var(--c-text-muted);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Common Classes */
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-pad {
+            padding: 120px 0;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--c-primary), var(--c-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .text-gradient-cyan {
+            background: linear-gradient(135deg, var(--c-secondary), #3B82F6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        /* ==========================================================================
+           BUTTONS
+           ========================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            border: none;
+            gap: 8px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary {
+            background: var(--c-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background: var(--c-primary-dark);
+            box-shadow: 0 8px 24px rgba(0, 82, 255, 0.25);
+        }
+
+        .btn-secondary {
+            background: var(--c-primary-light);
+            color: var(--c-primary);
+        }
+
+        .btn-secondary:hover {
+            background: #DCE4FF;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--c-primary-light);
+            color: var(--c-primary);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--c-primary-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-dark {
+            background: var(--c-dark-bg-alt);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-dark:hover {
+            background: white;
+            color: var(--c-dark-bg);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.1);
+        }
+
+        /* ==========================================================================
+           NAVBAR
+           ========================================================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+            background: transparent;
+            border-bottom: 1px solid transparent;
+        }
+
+        .navbar.scrolled {
+            padding: 12px 0;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(0, 82, 255, 0.08);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-logo-img {
+            height: 38px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--c-text-main);
+            transition: var(--transition-fast);
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -6px;
+            left: 0;
+            background-color: var(--c-primary);
+            transition: var(--transition-fast);
+        }
+
+        .nav-links a:hover {
+            color: var(--c-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hamburger Menu Icon */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background-color: var(--c-text-main);
+            margin: 5px 0;
+            transition: var(--transition-fast);
+        }
+
+        /* ==========================================================================
+           HERO SECTION
+           ========================================================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 140px 0 100px;
+            background: radial-gradient(circle at 80% 20%, #F0F6FF 0%, #FFFFFF 60%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(6, 182, 212, 0.08);
+            filter: blur(80px);
+            top: 10%;
+            right: 15%;
+            z-index: 1;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 48px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--c-primary-light);
+            color: var(--c-primary);
+            padding: 6px 16px;
+            border-radius: var(--radius-pill);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: 1px solid rgba(0, 82, 255, 0.1);
+        }
+
+        .hero-tag span {
+            width: 6px;
+            height: 6px;
+            background: var(--c-primary);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px var(--c-primary);
+            animation: pulse-dot 1.5s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0% { transform: scale(0.9); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.9); opacity: 0.5; }
+        }
+
+        .hero-content h1 {
+            font-size: 3.8rem;
+            letter-spacing: -0.03em;
+            margin-bottom: 24px;
+            color: var(--c-text-main);
+            font-weight: 800;
+        }
+
+        .rotating-wrapper {
+            display: inline-block;
+            height: 75px;
+            overflow: hidden;
+            position: relative;
+            vertical-align: bottom;
+            min-width: 380px;
+        }
+
+        .rotating-word {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            opacity: 0;
+            transition: top 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .rotating-word.active {
+            top: 0;
+            opacity: 1;
+        }
+
+        .rotating-word.out {
+            top: -100%;
+            opacity: 0;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 36px;
+            color: var(--c-text-muted);
+            max-width: 92%;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .hero-trust {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-top: 1px solid var(--c-bg-soft);
+            padding-top: 24px;
+        }
+
+        .trust-stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .trust-stat strong {
+            font-size: 1.3rem;
+            color: var(--c-text-main);
+            font-weight: 700;
+        }
+
+        .trust-stat span {
+            font-size: 0.85rem;
+            color: var(--c-text-light);
+        }
+
+        /* Browser Mockup Style for dashboard.png */
+        .hero-mockup {
+            position: relative;
+            z-index: 5;
+        }
+
+        .browser-window {
+            background: #FFFFFF;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-float);
+            border: 1px solid rgba(0, 82, 255, 0.08);
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .browser-window:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 40px 80px rgba(0, 82, 255, 0.18);
+        }
+
+        .browser-header {
+            background: var(--c-bg-alt);
+            height: 38px;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--c-bg-soft);
+            position: relative;
+        }
+
+        .browser-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .browser-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .browser-dot.red { background: #FF5F56; }
+        .browser-dot.yellow { background: #FFBD2E; }
+        .browser-dot.green { background: #27C93F; }
+
+        .browser-bar {
+            background: #FFFFFF;
+            border-radius: 4px;
+            height: 20px;
+            flex-grow: 1;
+            margin-left: 20px;
+            margin-right: 40px;
+            display: flex;
+            align-items: center;
+            padding-left: 10px;
+            font-size: 0.7rem;
+            color: var(--c-text-light);
+            border: 1px solid var(--c-bg-soft);
+        }
+
+        .browser-content {
+            position: relative;
+            background: #F8FAFC;
+        }
+
+        .browser-content img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition-smooth);
+        }
+
+        /* Floating Indicators */
+        .float-badge {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 82, 255, 0.1);
+            padding: 12px 20px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 10;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .float-badge-1 {
+            bottom: 24px;
+            left: -24px;
+        }
+
+        .float-badge-2 {
+            top: 24px;
+            right: -24px;
+            animation-delay: 2s;
+        }
+
+        .badge-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--c-primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--c-primary);
+        }
+
+        .badge-text span {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--c-text-muted);
+        }
+
+        .badge-text strong {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--c-text-main);
+            font-weight: 700;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* ==========================================================================
+           METRICS SECTION
+           ========================================================================== */
+        .metrics-banner {
+            background: var(--c-bg-alt);
+            padding: 60px 0;
+            border-top: 1px solid var(--c-bg-soft);
+            border-bottom: 1px solid var(--c-bg-soft);
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .metric-item h3 {
+            font-size: 2.8rem;
+            color: var(--c-primary);
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .metric-item p {
+            font-size: 0.95rem;
+            color: var(--c-text-muted);
+            font-weight: 500;
+        }
+
+        /* ==========================================================================
+           PROBLEM VS SOLUTION
+           ========================================================================== */
+        .vs-section {
+            background: var(--c-bg);
+        }
+
+        .vs-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 70px;
+        }
+
+        .vs-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .vs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .vs-card {
+            border-radius: var(--radius-lg);
+            padding: 48px;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        .vs-card.problem {
+            background: #FFF5F5;
+            border: 1px solid #FFE3E3;
+        }
+
+        .vs-card.solution {
+            background: #F0F6FF;
+            border: 1px solid #DCE4FF;
+            box-shadow: var(--shadow-md);
+        }
+
+        .vs-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .vs-card.problem h3 { color: #DC2626; }
+        .vs-card.solution h3 { color: var(--c-primary); }
+
+        .vs-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .vs-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 1rem;
+            color: var(--c-text-muted);
+            line-height: 1.5;
+        }
+
+        .vs-list li svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .vs-list .bad-icon { color: #F87171; }
+        .vs-list .good-icon { color: var(--c-success); }
+
+        /* ==========================================================================
+           INTERACTIVE IA CLINICAL CORE
+           ========================================================================== */
+        .ia-section {
+            background: var(--c-dark-bg);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Beautiful glowing grid background overlay */
+        .ia-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: linear-gradient(rgba(255,255,255,0.01) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.01) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        /* Glowing Orbs */
+        .ia-section::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, transparent 70%);
+            filter: blur(60px);
+            bottom: -100px;
+            right: -100px;
+            pointer-events: none;
+        }
+
+        .ia-orb-left {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 82, 255, 0.15) 0%, transparent 70%);
+            filter: blur(60px);
+            top: -100px;
+            left: -100px;
+            pointer-events: none;
+        }
+
+        .ia-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 70px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .ia-header h2 {
+            color: white;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        .ia-header p {
+            color: var(--c-text-light);
+            font-size: 1.15rem;
+        }
+
+        .ia-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 48px;
+            align-items: stretch;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* Pathology selector column */
+        .pathology-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .pathology-btn {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--c-dark-border);
+            padding: 18px 24px;
+            border-radius: var(--radius-md);
+            color: var(--c-text-light);
+            text-align: left;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .pathology-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            border-color: rgba(6, 182, 212, 0.3);
+            transform: translateX(6px);
+        }
+
+        .pathology-btn.active {
+            background: linear-gradient(90deg, rgba(0, 82, 255, 0.15) 0%, rgba(6, 182, 212, 0.15) 100%);
+            border-color: var(--c-secondary);
+            color: white;
+            box-shadow: 0 8px 24px rgba(6, 182, 212, 0.1);
+        }
+
+        .pathology-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: transparent;
+            transition: var(--transition-fast);
+        }
+
+        .pathology-btn.active .pathology-indicator {
+            background: var(--c-secondary);
+            box-shadow: 0 0 10px var(--c-secondary);
+        }
+
+        /* Pathology interactive viewer column */
+        .pathology-viewer {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--c-dark-border);
+            border-radius: var(--radius-lg);
+            padding: 48px;
+            backdrop-filter: blur(12px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 520px;
+            position: relative;
+        }
+
+        .viewer-content {
+            transition: var(--transition-smooth);
+            opacity: 1;
+        }
+
+        .viewer-content.changing {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .viewer-tag {
+            color: var(--c-secondary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .viewer-title {
+            color: white;
+            font-size: 2.2rem;
+            margin-bottom: 16px;
+        }
+
+        .viewer-tagline {
+            font-size: 1.1rem;
+            color: white;
+            opacity: 0.9;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .viewer-desc {
+            color: var(--c-text-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .viewer-stats {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .viewer-bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--c-text-light);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .viewer-bar-bg {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .viewer-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--c-primary), var(--c-secondary));
+            width: 0%;
+            border-radius: 4px;
+            transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Right column eye simulation display */
+        .viewer-visual-wrapper {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            height: 180px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            margin-top: auto;
+        }
+
+        .viewer-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+            transition: var(--transition-smooth);
+        }
+
+        .viewer-overlay-banner {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(9, 13, 26, 0.95), transparent);
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .viewer-status-text {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--c-success);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .viewer-status-text::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--c-success);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px var(--c-success);
+        }
+
+        /* ==========================================================================
+           MODULAR FEATURES SECTION
+           ========================================================================== */
+        .features-section {
+            background: var(--c-bg-alt);
+        }
+
+        .features-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 70px;
+        }
+
+        .features-header h2 {
+            font-size: 2.6rem;
+            margin-bottom: 16px;
+        }
+
+        .features-header p {
+            font-size: 1.1rem;
+            color: var(--c-text-muted);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .feature-card {
+            background: #FFFFFF;
+            border: 1px solid var(--c-bg-soft);
+            border-radius: var(--radius-lg);
+            padding: 48px;
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(0, 82, 255, 0.1);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--c-primary);
+            transition: var(--transition-smooth);
+        }
+
+        .feature-card:hover::before {
+            height: 100%;
+        }
+
+        .feature-icon-box {
+            width: 56px;
+            height: 56px;
+            background: var(--c-primary-light);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--c-primary);
+            margin-bottom: 28px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            color: var(--c-text-main);
+        }
+
+        .feature-card p {
+            color: var(--c-text-muted);
+            font-size: 0.98rem;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        /* Miniature mockup style within Feature Card */
+        .feature-mini-mockup {
+            background: var(--c-bg-alt);
+            border: 1px solid var(--c-bg-soft);
+            border-radius: var(--radius-md);
+            padding: 6px;
+            margin-top: auto;
+            overflow: hidden;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.02);
+            max-height: 190px;
+        }
+
+        .feature-mini-mockup img {
+            width: 100%;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .feature-bullet-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: auto;
+        }
+
+        .feature-bullet-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--c-text-main);
+        }
+
+        .feature-bullet-list li svg {
+            width: 16px;
+            height: 16px;
+            color: var(--c-success);
+        }
+
+        /* ==========================================================================
+           PIPELINE DATA WORKFLOW
+           ========================================================================== */
+        .pipeline-section {
+            background: var(--c-bg);
+            position: relative;
+        }
+
+        .pipeline-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 80px;
+        }
+
+        .pipeline-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .pipeline-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            position: relative;
+        }
+
+        /* Connective line between pipeline steps (Desktop only) */
+        .pipeline-grid::after {
+            content: '';
+            position: absolute;
+            top: 48px;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--c-primary-light) 0%, var(--c-secondary-light) 100%);
+            z-index: 1;
+        }
+
+        .pipeline-step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .pipeline-number {
+            width: 96px;
+            height: 96px;
+            background: #FFFFFF;
+            border: 3px solid var(--c-primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--c-primary);
+            box-shadow: var(--shadow-md);
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        .pipeline-step:hover .pipeline-number {
+            transform: scale(1.08);
+            border-color: var(--c-primary);
+            box-shadow: 0 12px 30px rgba(0, 82, 255, 0.15);
+        }
+
+        /* Connective arrow inside bubble */
+        .pipeline-number::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -24px;
+            width: 12px;
+            height: 12px;
+            border-top: 2px solid var(--c-primary);
+            border-right: 2px solid var(--c-primary);
+            transform: translateY(-50%) rotate(45deg);
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .pipeline-step:not(:last-child):hover .pipeline-number::after {
+            opacity: 1;
+            right: -30px;
+        }
+
+        .pipeline-step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--c-text-main);
+        }
+
+        .pipeline-step p {
+            font-size: 0.95rem;
+            color: var(--c-text-muted);
+            max-width: 85%;
+            margin: 0 auto;
+        }
+
+        /* ==========================================================================
+           TESTIMONIALS
+           ========================================================================== */
+        .testimonials-section {
+            background: var(--c-bg-alt);
+        }
+
+        .test-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 70px;
+        }
+
+        .test-header h2 {
+            font-size: 2.6rem;
+            margin-bottom: 16px;
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .test-card {
+            background: #FFFFFF;
+            border: 1px solid var(--c-bg-soft);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .test-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stars {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 20px;
+            color: #FBBF24;
+        }
+
+        .test-card p {
+            font-size: 1rem;
+            color: var(--c-text-muted);
+            line-height: 1.6;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .test-user {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-top: 1px solid var(--c-bg-soft);
+            padding-top: 20px;
+        }
+
+        .test-user img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .user-info h4 {
+            font-size: 0.98rem;
+            color: var(--c-text-main);
+        }
+
+        .user-info span {
+            font-size: 0.8rem;
+            color: var(--c-primary);
+            font-weight: 600;
+        }
+
+        /* ==========================================================================
+           FOUNDING TEAM SECTION
+           ========================================================================== */
+        .team-section {
+            background: var(--c-bg);
+        }
+
+        .team-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 70px;
+        }
+
+        .team-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+        }
+
+        .team-card {
+            background: var(--c-bg-alt);
+            border: 1px solid var(--c-bg-soft);
+            border-radius: var(--radius-md);
+            padding: 24px 16px;
+            text-align: center;
+            transition: var(--transition-smooth);
+        }
+
+        .team-card:hover {
+            transform: translateY(-4px);
+            background: #FFFFFF;
+            border-color: var(--c-primary-light);
+            box-shadow: var(--shadow-md);
+        }
+
+        .team-avatar {
+            width: 72px;
+            height: 72px;
+            background: var(--c-primary-light);
+            color: var(--c-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            border: 2px solid #FFFFFF;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .team-card h4 {
+            font-size: 1rem;
+            color: var(--c-text-main);
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+
+        .team-card span {
+            font-size: 0.8rem;
+            color: var(--c-primary);
+            font-weight: 600;
+            display: block;
+        }
+
+        /* ==========================================================================
+           CTA SECTION
+           ========================================================================== */
+        .cta-section {
+            background: var(--c-bg);
+            padding-bottom: 120px;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, #06102E 0%, #030712 100%);
+            border-radius: var(--radius-xl);
+            padding: 80px 60px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-float);
+        }
+
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 82, 255, 0.18) 0%, transparent 70%);
+            top: -100px;
+            left: -100px;
+            pointer-events: none;
+        }
+
+        .cta-box::after {
+            content: '';
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.18) 0%, transparent 70%);
+            bottom: -100px;
+            right: -100px;
+            pointer-events: none;
+        }
+
+        .cta-box h2 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+
+        .cta-box p {
+            color: var(--c-text-light);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        .cta-actions {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .qr-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 48px;
+            text-align: left;
+            backdrop-filter: blur(10px);
+        }
+
+        .qr-graphic {
+            background: white;
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-text h4 {
+            color: white;
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+
+        .qr-text p {
+            color: var(--c-text-light);
+            font-size: 0.8rem;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        /* ==========================================================================
+           FOOTER
+           ========================================================================== */
+        footer {
+            background: #090D1A;
+            color: #8899B6;
+            padding: 90px 0 40px;
+            border-top: 1px solid var(--c-dark-border);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.2fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .footer-brand img {
+            height: 40px;
+            width: auto;
+            align-self: flex-start;
+            object-fit: contain;
+        }
+
+        .footer-brand p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            max-width: 320px;
+        }
+
+        .footer-col h4 {
+            color: white;
+            font-size: 1.05rem;
+            margin-bottom: 24px;
+            font-weight: 600;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            transition: var(--transition-fast);
+            font-size: 0.92rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--c-secondary);
+            padding-left: 4px;
+        }
+
+        .footer-contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-contact-item {
+            display: flex;
+            gap: 12px;
+            font-size: 0.9rem;
+        }
+
+        .footer-contact-item svg {
+            width: 18px;
+            height: 18px;
+            color: var(--c-secondary);
+            flex-shrink: 0;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid var(--c-dark-border);
+            font-size: 0.85rem;
+            color: var(--c-text-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-bottom-links a:hover {
+            color: white;
+        }
+
+        /* ==========================================================================
+           RESPONSIVE DESIGN
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            .rotating-wrapper {
+                height: 62px;
+                min-width: 320px;
+            }
+
+            .vs-grid, .features-grid, .ia-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .pathology-menu {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px;
+            }
+
+            .pathology-btn {
+                padding: 12px 18px;
+                font-size: 0.9rem;
+            }
+
+            .pathology-btn:hover {
+                transform: none;
+            }
+
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+
+            .test-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-pad {
+                padding: 80px 0;
+            }
+
+            .nav-links {
+                display: none; /* In production, this would toggle via JS */
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .rotating-wrapper {
+                height: 52px;
+                display: block;
+                margin: 0 auto;
+                min-width: 280px;
+            }
+
+            .rotating-word {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .rotating-word.active {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .hero-content p {
+                max-width: 100%;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+                flex-direction: column;
+            }
+
+            .hero-trust {
+                justify-content: center;
+            }
+
+            .float-badge {
+                display: none; /* Hide floating cards on mobile to prevent overflow */
+            }
+
+            .pipeline-grid {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .pipeline-grid::after {
+                display: none;
+            }
+
+            .pipeline-number::after {
+                display: none;
+            }
+
+            .test-grid, .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-box {
+                padding: 48px 24px;
+            }
+
+            .cta-box h2 {
+                font-size: 2rem;
+            }
+
+            .cta-actions {
+                flex-direction: column;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-content">
+            <a href="#" class="nav-brand">
+                <img src="logo.png" alt="NawIA Logo" class="nav-logo-img">
+            </a>
+            
+            <div class="nav-links">
+                <a href="#solucion">El Problema</a>
+                <a href="#ia-triaje">Triaje IA</a>
+                <a href="#modulos">Módulos</a>
+                <a href="#flujo">Cómo Funciona</a>
+                <a href="#testimonios">Testimonios</a>
+                <a href="https://github.com/Eliab1234/Nawia_APP" target="_blank" class="btn btn-outline" style="padding: 8px 18px; font-size: 0.88rem;">
+                    GitHub
+                </a>
+                <a href="https://nawia-app.vercel.app/login" target="_blank" class="btn btn-primary" style="padding: 8px 18px; font-size: 0.88rem;">
+                    Probar Demo
+                </a>
+            </div>
+            
+            <button class="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content" data-aos="fade-right">
+                <div class="hero-tag">
+                    <span></span> Plataforma de Triaje IA en Fase de Desarrollo
+                </div>
+                <h1>
+                    El futuro de la Oftalmología es 
+                    <span class="rotating-wrapper">
+                        <span class="rotating-word text-gradient active">Inteligente.</span>
+                        <span class="rotating-word text-gradient">Preciso.</span>
+                        <span class="rotating-word text-gradient">Preventivo.</span>
+                        <span class="rotating-word text-gradient">Sin Papel.</span>
+                    </span>
+                </h1>
+                <p>NawIA es una plataforma clínica modular en fase de desarrollo diseñada para unificar la consulta médica, eliminar el papeleo y asistir el diagnóstico temprano de 7 condiciones oculares mediante Inteligencia Artificial.</p>
+                <div class="hero-buttons">
+                    <a href="https://nawia-app.vercel.app/login" target="_blank" class="btn btn-primary">
+                        Probar Demo en Vivo
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                    <a href="#modulos" class="btn btn-secondary">Explorar Módulos</a>
+                </div>
+                <div class="hero-trust">
+                    <div class="trust-stat">
+                        <strong>+5,000</strong>
+                        <span>Imágenes de Dataset</span>
+                    </div>
+                    <div class="trust-stat">
+                        <strong>&lt; 3 Seg</strong>
+                        <span>Inferencia de IA</span>
+                    </div>
+                    <div class="trust-stat">
+                        <strong>7</strong>
+                        <span>Patologías Oculares</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Dashboard Mockup Display -->
+            <div class="hero-mockup" data-aos="fade-left" data-aos-delay="200">
+                <div class="browser-window">
+                    <div class="browser-header">
+                        <div class="browser-dots">
+                            <span class="browser-dot red"></span>
+                            <span class="browser-dot yellow"></span>
+                            <span class="browser-dot green"></span>
+                        </div>
+                        <div class="browser-bar">nawia.app/dashboard</div>
+                    </div>
+                    <div class="browser-content">
+                        <img src="dashboard.png" alt="NawIA Clinical Dashboard Interface">
+                    </div>
+                </div>
+                
+                <!-- Floating Indicators -->
+                <div class="float-badge float-badge-1">
+                    <div class="badge-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    </div>
+                    <div class="badge-text">
+                        <span>Estado del Triaje</span>
+                        <strong>Inferencia Completada</strong>
+                    </div>
+                </div>
+                
+                <div class="float-badge float-badge-2">
+                    <div class="badge-icon" style="background: var(--c-secondary-light); color: var(--c-secondary);">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    </div>
+                    <div class="badge-text">
+                        <span>Triaje en Tiempo Real</span>
+                        <strong>Análisis Ocular IA</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- METRICS SECTION -->
+    <section class="metrics-banner">
+        <div class="container metrics-grid" id="counter-section">
+            <div class="metric-item" data-aos="zoom-in" data-aos-delay="0">
+                <h3 data-target="+5000">+0</h3>
+                <p>Imágenes en Dataset</p>
+            </div>
+            <div class="metric-item" data-aos="zoom-in" data-aos-delay="100">
+                <h3 data-target="&lt; 3s">&lt; 0s</h3>
+                <p>Tiempo de Inferencia IA</p>
+            </div>
+            <div class="metric-item" data-aos="zoom-in" data-aos-delay="200">
+                <h3 data-target="7">0</h3>
+                <p>Patologías Soportadas</p>
+            </div>
+            <div class="metric-item" data-aos="zoom-in" data-aos-delay="300">
+                <h3 data-target="95%">0%</h3>
+                <p>Sensibilidad (Glaucoma)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROBLEM VS SOLUTION -->
+    <section id="solucion" class="section-pad vs-section">
+        <div class="container">
+            <div class="vs-header" data-aos="fade-up">
+                <h2>¿Por qué modernizar tu clínica con <span class="text-gradient">NawIA</span>?</h2>
+                <p>La oftalmología actual requiere agilidad. Los sistemas manuales y descentralizados ponen en riesgo el cuidado oportuno del paciente. NawIA es el puente hacia la eficiencia digital.</p>
+            </div>
+            
+            <div class="vs-grid">
+                <!-- Problem Card -->
+                <div class="vs-card problem" data-aos="fade-right">
+                    <h3>
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                        La Consulta Tradicional
+                    </h3>
+                    <ul class="vs-list">
+                        <li>
+                            <svg class="bad-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
+                            <strong>Papeleo Excesivo:</strong> Historias clínicas físicas desorganizadas, propensas a pérdidas y difíciles de consultar en tiempo real.
+                        </li>
+                        <li>
+                            <svg class="bad-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
+                            <strong>Triaje Lento:</strong> Pacientes esperando horas para un análisis inicial, retrasando la detección de patologías urgentes.
+                        </li>
+                        <li>
+                            <svg class="bad-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
+                            <strong>Falta de Soporte al Instante:</strong> El especialista debe realizar todo el cribado manual, aumentando la fatiga cognitiva y el margen de error humano.
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Solution Card -->
+                <div class="vs-card solution" data-aos="fade-left">
+                    <h3>
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        La Experiencia NawIA
+                    </h3>
+                    <ul class="vs-list">
+                        <li>
+                            <svg class="good-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            <strong>Expediente Digital Unificado:</strong> Historias clínicas modularizadas y seguras en la nube. Todo el historial médico accesible en un clic desde cualquier dispositivo.
+                        </li>
+                        <li>
+                            <svg class="good-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            <strong>Triaje IA de Alta Velocidad:</strong> Análisis de retinografías en menos de 3 segundos para identificar automáticamente anomalías críticas y ordenar las prioridades.
+                        </li>
+                        <li>
+                            <svg class="good-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            <strong>Copiloto Inteligente Integrado:</strong> Una segunda opinión computarizada sumamente precisa y un Chatbot clínico que apoya al médico en la toma de decisiones 24/7.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE AI CLINICAL CORE -->
+    <section id="ia-triaje" class="section-pad ia-section">
+        <div class="ia-orb-left"></div>
+        <div class="container">
+            <div class="ia-header" data-aos="fade-up">
+                <h2>Triaje Ocular Asistido por <span class="text-gradient-cyan">Deep Learning</span></h2>
+                <p>Nuestra Inteligencia Artificial analiza retinografías oculares en tiempo real, proporcionando al especialista una segunda opinión confiable e instantánea sobre 7 condiciones esenciales para prevenir la ceguera.</p>
+            </div>
+            
+            <div class="ia-grid">
+                <!-- Left Column: Interactive Buttons -->
+                <div class="pathology-menu" data-aos="fade-right">
+                    <button class="pathology-btn active" onclick="showPathology('glaucoma')">
+                        <span>Glaucoma</span>
+                        <span class="pathology-indicator"></span>
+                    </button>
+                    <button class="pathology-btn" onclick="showPathology('catarata')">
+                        <span>Catarata</span>
+                        <span class="pathology-indicator"></span>
+                    </button>
+                    <button class="pathology-btn" onclick="showPathology('diabetica')">
+                        <span>Retinopatía Diabética</span>
+                        <span class="pathology-indicator"></span>
+                    </button>
+                    <button class="pathology-btn" onclick="showPathology('degeneracion')">
+                        <span>Degeneración Macular (DMAE)</span>
+                        <span class="pathology-indicator"></span>
+                    </button>
+                    <button class="pathology-btn" onclick="showPathology('hipertensiva')">
+                        <span>Retinopatía Hipertensiva</span>
+                        <span class="pathology-indicator"></span>
+                    </button>
+                    <button class="pathology-btn" onclick="showPathology('miopia')">
+                        <span>Miopía Patológica</span>
+                        <span class="pathology-indicator"></span>
+                    </button>
+                    <button class="pathology-btn" onclick="showPathology('normal')">
+                        <span>Ojo Sano (Normal)</span>
+                        <span class="pathology-indicator"></span>
+                    </button>
+                </div>
+                
+                <!-- Right Column: Info Viewer Panel -->
+                <div class="pathology-viewer" data-aos="fade-left">
+                    <div class="viewer-content" id="viewer-panel">
+                        <span class="viewer-tag">Detección de IA Activa</span>
+                        <h3 class="viewer-title" id="p-title">Glaucoma</h3>
+                        <p class="viewer-tagline" id="p-tagline">El enemigo silencioso de la visión central y periférica.</p>
+                        <p class="viewer-desc" id="p-desc">NawIA analiza la excavación del nervio óptico y la copa fisiológica en retinografías del fondo de ojo, identificando anomalías tempranas asociadas al aumento de la presión intraocular. Esto asiste al médico a tomar medidas protectoras antes de que ocurra una pérdida de visión irreversible.</p>
+                        
+                        <!-- AI Statistics bar -->
+                        <div class="viewer-stats">
+                            <div class="viewer-bar-label">
+                                <span>Sensibilidad Predictiva de NawIA</span>
+                                <span id="p-stat-val">95%</span>
+                            </div>
+                            <div class="viewer-bar-bg">
+                                <div class="viewer-bar-fill" id="p-bar" style="width: 95%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Dynamic Eye Image Display -->
+                    <div class="viewer-visual-wrapper">
+                        <img id="p-img" class="viewer-img" src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80" alt="Análisis de Glaucoma">
+                        <div class="viewer-overlay-banner">
+                            <span class="viewer-status-text" id="p-status">Precisión Diagnóstica Validada</span>
+                            <span style="font-size: 0.75rem; color: var(--c-text-light);">Triaje Asistido</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULAR FEATURES SECTION -->
+    <section id="modulos" class="section-pad features-section">
+        <div class="container">
+            <div class="features-header" data-aos="fade-up">
+                <h2>Módulos Clínicos Integrados a la Medida</h2>
+                <p>NawIA no es solo una IA aislada; es una solución de software completa y modular para digitalizar, organizar y potenciar el flujo clínico e interactivo de tu centro médico.</p>
+            </div>
+            
+            <div class="features-grid">
+                <!-- Card 1: Dashboard Principal -->
+                <div class="feature-card" data-aos="fade-up">
+                    <div class="feature-icon-box">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                    </div>
+                    <h3>Dashboard de Gestión Integral</h3>
+                    <p>La torre de control de tu negocio y tu práctica médica. Gestiona la base de datos de pacientes, historial clínico digital, y flujos operativos de la clínica en una interfaz ultra rápida e intuitiva que elimina por completo el papel.</p>
+                    
+                    <div class="feature-mini-mockup">
+                        <img src="dashboard.png" alt="NawIA Mini Dashboard Preview">
+                    </div>
+                </div>
+                
+                <!-- Card 2: Consulta con el Modelo IA -->
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon-box" style="background: var(--c-secondary-light); color: var(--c-secondary);">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    </div>
+                    <h3>Consulta con Inferencia IA</h3>
+                    <p>El portal de diagnóstico. El médico sube el archivo de retinografía ocular (JPG/PNG) y recibe al instante un reporte interactivo con las probabilidades del análisis predictivo de la red neuronal. Ideal como una segunda opinión precisa durante la consulta.</p>
+                    
+                    <ul class="feature-bullet-list">
+                        <li>
+                            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            Reportes en tiempo real para el paciente.
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            Sube cualquier formato de imagen médica común.
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            Integración automática en la ficha clínica del paciente.
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Card 3: ChatBot Inteligente -->
+                <div class="feature-card" data-aos="fade-up">
+                    <div class="feature-icon-box" style="background: #ECFDF5; color: #10B981;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    </div>
+                    <h3>ChatBot Clínico Integrado</h3>
+                    <p>Un consultor siempre activo. El asistente inteligente de IA conversa en lenguaje natural con el médico para absolver dudas clínicas rápidamente, apoyar la interpretación de diagnósticos y brindar soporte en el flujo administrativo de la app.</p>
+                    
+                    <ul class="feature-bullet-list">
+                        <li>
+                            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            Soporte en la interpretación de patologías.
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            Resolución de dudas sobre medicamentos y guías clínicas.
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            Navegación manos libres asistida por el chat.
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Card 4: Seguridad y Control de Roles -->
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon-box" style="background: #FFF7ED; color: #F97316;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    </div>
+                    <h3>Seguridad Clínica de Grado Médico</h3>
+                    <p>Protección estricta de la información médica. El sistema cuenta con autenticación segura, control de acceso basado en roles (Administradores y Médicos), y seguridad a nivel de registros (Supabase RLS), asegurando el cumplimiento de la privacidad.</p>
+                    
+                    <ul class="feature-bullet-list">
+                        <li>
+                            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            Panel de Administración para la gestión del personal.
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            Almacenamiento seguro en la nube de Supabase Storage.
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            Encriptación de datos de extremo a extremo.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIPELINE WORKFLOW (3 STEPS) -->
+    <section id="flujo" class="section-pad pipeline-section">
+        <div class="container">
+            <div class="pipeline-header" data-aos="fade-up">
+                <h2>El Flujo de Datos Inteligente</h2>
+                <p>NawIA se integra de forma invisible y ultra rápida en la rutina de tu clínica en 3 simples pasos, separando de manera segura el almacenamiento de imágenes del procesamiento inteligente.</p>
+            </div>
+            
+            <div class="pipeline-grid">
+                <!-- Step 1 -->
+                <div class="pipeline-step" data-aos="fade-up" data-aos-delay="0">
+                    <div class="pipeline-number">1</div>
+                    <h3>Ingesta & Almacenamiento</h3>
+                    <p>El médico carga la retinografía en el navegador. La plataforma genera un identificador único seguro (encriptando el DNI) y sube la imagen de forma asíncrona a Supabase Storage.</p>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="pipeline-step" data-aos="fade-up" data-aos-delay="100">
+                    <div class="pipeline-number">2</div>
+                    <h3>Análisis Neuronal</h3>
+                    <p>El microservicio programado en Python (FastAPI/PyTorch) analiza los patrones visuales del fondo de ojo y computa el diagnóstico probabilístico de ceguera e patologías en menos de 3 segundos.</p>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="pipeline-step" data-aos="fade-up" data-aos-delay="200">
+                    <div class="pipeline-number">3</div>
+                    <h3>Registro Automatizado</h3>
+                    <p>Los resultados de la IA se vinculan instantáneamente con la historia clínica digital del paciente en la base de datos PostgreSQL, quedando listos para la validación y firma del oftalmólogo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonios" class="section-pad testimonials-section">
+        <div class="container">
+            <div class="test-header" data-aos="fade-up">
+                <h2>Validación por Profesionales de la Salud</h2>
+                <p>Oftalmólogos y directores médicos que han evaluado el prototipo y simulado flujos de trabajo clínico destacan el potencial y agilidad de NawIA.</p>
+            </div>
+            
+            <div class="test-grid">
+                <!-- Testimonial 1 -->
+                <div class="test-card" data-aos="fade-up">
+                    <div class="stars">
+                        <!-- 5 Stars SVGs -->
+                        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p>"La velocidad y precisión con la que NawIA asiste la detección de sospechas de Glaucoma en el triaje simulado es sobresaliente. Proyectamos que optimizaría el flujo de la sala de espera en un 40%, ayudando a priorizar eficazmente los casos de mayor riesgo."</p>
+                    <div class="test-user">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=100&q=80" alt="Dr. Roberto Méndez">
+                        <div class="user-info">
+                            <h4>Dr. Roberto Méndez</h4>
+                            <span>Cirujano Oftalmólogo (Evaluador Beta)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="test-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stars">
+                        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p>"El diseño del expediente digital modular demuestra que es totalmente factible digitalizar el flujo clínico de consulta. Poder unificar el historial, citas e informes de IA en un mismo panel es sumamente limpio y eficiente."</p>
+                    <div class="test-user">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=100&q=80" alt="Dra. Elena Vargas">
+                        <div class="user-info">
+                            <h4>Dra. Elena Vargas</h4>
+                            <span>Directora Médica (Consultora de Flujo)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="test-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stars">
+                        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p>"El prototipo del chatbot clínico integrado es una solución brillante. Agiliza consultas rápidas sobre posología o interpretación diagnóstica directamente en el flujo simulado de consultorio, reduciendo la fatiga del especialista."</p>
+                    <div class="test-user">
+                        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=100&q=80" alt="Dr. Carlos Ruiz">
+                        <div class="user-info">
+                            <h4>Dr. Carlos Ruiz</h4>
+                            <span>Especialista en Retina (Beta Tester)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOUNDING TEAM -->
+    <section class="section-pad team-section">
+        <div class="container">
+            <div class="team-header" data-aos="fade-up">
+                <h2>Equipo Fundador de NawIA</h2>
+                <p>Un equipo multidisciplinario enfocado en revolucionar la salud visual a través del desarrollo de software clínico de vanguardia y tecnologías de inteligencia artificial.</p>
+            </div>
+            
+            <div class="team-grid">
+                <!-- Member 1 -->
+                <div class="team-card" data-aos="zoom-in" data-aos-delay="0">
+                    <div class="team-avatar">JR</div>
+                    <h4>Joaquín Marcelo Romero Rueda</h4>
+                    <span>Fundador & Tecnología</span>
+                </div>
+                
+                <!-- Member 2 -->
+                <div class="team-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="team-avatar">AA</div>
+                    <h4>Ali Israel Astete Romero</h4>
+                    <span>Cofundador & Desarrollo</span>
+                </div>
+                
+                <!-- Member 3 -->
+                <div class="team-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="team-avatar">TC</div>
+                    <h4>Terry Brayan Chauca Rolando</h4>
+                    <span>Cofundador & Backend</span>
+                </div>
+                
+                <!-- Member 4 -->
+                <div class="team-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="team-avatar">EZ</div>
+                    <h4>Eliab Ezziel Zamalloa Cayo</h4>
+                    <span>SCRUM Master</span>
+                </div>
+                
+                <!-- Member 5 -->
+                <div class="team-card" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="team-avatar">AM</div>
+                    <h4>Ariana Fabiola Molina Loaiza</h4>
+                    <span>Cofundadora & UI Designer</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION (CTA) -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-box" data-aos="fade-up">
+                <h2>Lleva tu consulta oftalmológica al siguiente nivel</h2>
+                <p>Prueba NawIA hoy mismo en nuestra plataforma demo interactiva. Centraliza tus expedientes, dile adiós al papeleo y experimenta el soporte de diagnóstico con Inteligencia Artificial.</p>
+                
+                <div class="cta-actions">
+                    <a href="https://nawia-app.vercel.app/login" target="_blank" class="btn btn-dark" style="padding: 16px 36px; font-size: 1.05rem;">
+                        Acceder a la Demo en Vivo
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                    <a href="https://github.com/Eliab1234/Nawia_APP" target="_blank" class="btn btn-outline" style="border-color: rgba(255,255,255,0.2); color: white; padding: 16px 36px;">
+                        Ver Repositorio GitHub
+                    </a>
+                </div>
+                
+                <!-- Elegant QR representation -->
+                <div class="qr-card">
+                    <div class="qr-graphic">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="var(--c-primary)">
+                            <path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm13-2h3v2h-3v-2zm-3 0h2v2h-2v-2zm3 3h3v2h-3v-2zm-3 0h2v2h-2v-2zm3 3h3v2h-3v-2zm-3 0h2v2h-2v-2z" />
+                        </svg>
+                    </div>
+                    <div class="qr-text">
+                        <h4>¿Prefieres el celular?</h4>
+                        <p>Escanea para acceder directamente a la demo móvil de NawIA.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Col 1: Brand -->
+                <div class="footer-brand">
+                    <img src="logo.png" alt="NawIA Logo">
+                    <p>Software clínico oftalmológico modular de última generación con triaje asistido por Inteligencia Artificial para la prevención de la ceguera.</p>
+                </div>
+                
+                <!-- Col 2: Product -->
+                <div class="footer-col">
+                    <h4>Producto</h4>
+                    <ul class="footer-links">
+                        <li><a href="#solucion">El Problema</a></li>
+                        <li><a href="#ia-triaje">Triaje Inteligente</a></li>
+                        <li><a href="#modulos">Módulos Clínicos</a></li>
+                        <li><a href="https://nawia-app.vercel.app/login" target="_blank">Demo en Vivo</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Col 3: Resources -->
+                <div class="footer-col">
+                    <h4>Recursos</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://github.com/Eliab1234/Nawia_APP" target="_blank">Repositorio GitHub</a></li>
+                        <li><a href="https://colab.research.google.com/drive/19fCkAgi6yUfa-nBx5yXjaUA4F0FSj-kwn?usp=sharing" target="_blank">Google Colab (Modelo)</a></li>
+                        <li><a href="#">Privacidad HIPAA</a></li>
+                        <li><a href="#">Soporte Técnico</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Col 4: Contact -->
+                <div class="footer-col">
+                    <h4>Contacto & Soporte</h4>
+                    <div class="footer-contact-info">
+                        <div class="footer-contact-item">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            <span>+51 987 654 321</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            <span>soporte@nawia.app</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="12 8 8 12 12 16 12 8"></polygon></svg>
+                            <span>Lima, Perú</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 NawIA Systems. Todos los derechos reservados. Desarrollado para Clínicas Oftalmológicas Modernas.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Términos de Servicio</a>
+                    <a href="#">Política de Privacidad</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // Dictionary containing marketing data for the 7 ocular conditions detected by NawIA
+        const pathologyData = {
+            glaucoma: {
+                title: "Glaucoma",
+                tagline: "El enemigo silencioso de la visión central y periférica.",
+                desc: "NawIA analiza la excavación del nervio óptico y la copa fisiológica en retinografías del fondo de ojo, identificando anomalías tempranas asociadas al aumento de la presión intraocular. Esto asiste al médico a tomar medidas protectoras antes de que ocurra una pérdida de visión irreversible.",
+                sensitivity: "95%",
+                barWidth: "95%",
+                img: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80",
+                status: "Precisión Diagnóstica Validada"
+            },
+            catarata: {
+                title: "Catarata",
+                tagline: "Pérdida progresiva de la transparencia del cristalino.",
+                desc: "La IA identifica patrones de opacidad difusos o nucleares analizando el fondo de ojo. Esta herramienta ayuda a establecer un triaje preventivo rápido para canalizar cirugías correctivas de forma temprana, devolviendo la calidad de vida y claridad visual al paciente.",
+                sensitivity: "88%",
+                barWidth: "88%",
+                img: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80",
+                status: "Triaje Automatizado Activo"
+            },
+            diabetica: {
+                title: "Retinopatía Diabética",
+                tagline: "Protegiendo la retina frente a complicaciones metabólicas.",
+                desc: "Detecta de manera temprana microaneurismas, exudados duros y hemorragias retinianas antes de que afecten la mácula. El diagnóstico de triaje preventivo con NawIA permite intervenciones metabólicas a tiempo para evitar la ceguera diabética.",
+                sensitivity: "92%",
+                barWidth: "92%",
+                img: "https://images.unsplash.com/photo-1530026405186-ed1ea0ac7a63?auto=format&fit=crop&w=600&q=80",
+                status: "Análisis Vascular de Precisión"
+            },
+            degeneracion: {
+                title: "Degeneración Macular (DMAE)",
+                tagline: "Preservación activa de la agudeza visual central.",
+                desc: "NawIA identifica la acumulación de depósitos amarillos (drusas) y cambios pigmentarios en la zona macular. Esto asiste a los oftalmólogos en el diagnóstico precoz de la degeneración asociada a la edad, protegiendo la capacidad del paciente para leer y reconocer rostros.",
+                sensitivity: "85%",
+                barWidth: "85%",
+                img: "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=600&q=80",
+                status: "Alerta Macular Temprana"
+            },
+            hipertensiva: {
+                title: "Retinopatía Hipertensiva",
+                tagline: "Evaluación del daño vascular sistémico a través del ojo.",
+                desc: "El sistema de IA mapea el estrechamiento de los vasos sanguíneos, cruces arterio-venosos patológicos y signos de esclerosis en la retina. Es una herramienta clínica clave y no invasiva para calibrar el impacto cardiovascular de la hipertensión.",
+                sensitivity: "87%",
+                barWidth: "87%",
+                img: "https://images.unsplash.com/photo-1504817342594-ee3e9f9c8d5d?auto=format&fit=crop&w=600&q=80",
+                status: "Triaje no Invasivo Integrado"
+            },
+            miopia: {
+                title: "Miopía Patológica",
+                tagline: "Monitoreo estructural de la elongación ocular.",
+                desc: "Reconoce los cambios degenerativos coriorretinianos y atrofias en el polo posterior asociados a la alta miopía. Esta detección permite un seguimiento riguroso para prevenir el desprendimiento de retina o hemorragias maculares.",
+                sensitivity: "90%",
+                barWidth: "90%",
+                img: "https://images.unsplash.com/photo-1518152006812-edab29b069ac?auto=format&fit=crop&w=600&q=80",
+                status: "Protección Retiniana Alta"
+            },
+            normal: {
+                title: "Ojo Sano (Normal)",
+                tagline: "Confirmación de salud visual y descarte de patologías.",
+                desc: "El motor de IA descarta con un nivel excepcional de certeza la presencia de anomalías en el fondo de ojo. Esto permite a las campañas de salud y a la atención primaria tamizar rápidamente a los pacientes sanos, optimizando el tiempo del especialista para los casos de riesgo.",
+                sensitivity: "98%",
+                barWidth: "98%",
+                img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=600&q=80",
+                status: "Filtro Preventivo Seguro"
+            }
+        };
+
+        // Function to switch between pathologies in the interactive section
+        function showPathology(key) {
+            const data = pathologyData[key];
+            if (!data) return;
+
+            // Update pathology menu buttons active states
+            const buttons = document.querySelectorAll('.pathology-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Find clicked button based on onclick attribute or text
+            const clickedBtn = Array.from(buttons).find(btn => btn.getAttribute('onclick').includes(key));
+            if (clickedBtn) {
+                clickedBtn.classList.add('active');
+            }
+
+            // Apply transition effects on the viewer panel
+            const panel = document.getElementById('viewer-panel');
+            panel.classList.add('changing');
+
+            setTimeout(() => {
+                // Update text content
+                document.getElementById('p-title').innerText = data.title;
+                document.getElementById('p-tagline').innerText = data.tagline;
+                document.getElementById('p-desc').innerText = data.desc;
+                document.getElementById('p-stat-val').innerText = data.sensitivity;
+                document.getElementById('p-status').innerText = data.status;
+                
+                // Update progress bar width
+                const bar = document.getElementById('p-bar');
+                bar.style.width = data.barWidth;
+                
+                // Update image source
+                document.getElementById('p-img').src = data.img;
+                document.getElementById('p-img').alt = `Análisis de ${data.title}`;
+
+                // Remove transition class
+                panel.classList.remove('changing');
+            }, 300);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize AOS Animation Library
+            AOS.init({
+                duration: 900,
+                once: true,
+                offset: 80,
+                easing: 'ease-out-cubic'
+            });
+
+            // Navbar Scroll Effect
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 40) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // Rotating Words Logic in the Hero section
+            const words = document.querySelectorAll('.rotating-word');
+            let currentWord = 0;
+
+            setInterval(() => {
+                words[currentWord].classList.remove('active');
+                words[currentWord].classList.add('out');
+
+                setTimeout(() => {
+                    words[currentWord].classList.remove('out');
+                    currentWord = (currentWord + 1) % words.length;
+                    words[currentWord].classList.add('active');
+                }, 600); // Matches CSS transition duration
+            }, 3500);
+
+            // Counter Animation Logic for metrics banner
+            const counters = document.querySelectorAll('[data-target]');
+            const speed = 150; // Animation speed
+
+            const animateCounters = () => {
+                counters.forEach(counter => {
+                    const updateCount = () => {
+                        const targetStr = counter.getAttribute('data-target');
+                        const isLessThan = targetStr.includes('<');
+                        const isPercentage = targetStr.includes('%') || targetStr.includes('-');
+                        
+                        // Parse target value cleanly
+                        let target = parseFloat(targetStr.replace(/[<%\-+]/g, ''));
+                        let count = parseFloat(counter.innerText.replace(/[<%\-+]/g, '')) || 0;
+                        
+                        const inc = target / speed;
+
+                        if (count < target) {
+                            count += inc;
+                            let displayVal = Math.ceil(count);
+                            
+                            // Format back to original style
+                            if (isLessThan) {
+                                counter.innerText = `< ${displayVal}s`;
+                            } else if (targetStr.includes('-')) {
+                                counter.innerText = `-${displayVal}%`;
+                            } else if (targetStr.includes('+')) {
+                                counter.innerText = `+${displayVal}`;
+                            } else if (targetStr.includes('%')) {
+                                counter.innerText = `${displayVal}%`;
+                            } else {
+                                counter.innerText = displayVal;
+                            }
+                            
+                            setTimeout(updateCount, 15);
+                        } else {
+                            counter.innerText = targetStr;
+                        }
+                    };
+                    updateCount();
+                });
+            };
+
+            // Intersection Observer to trigger counter animation when section is visible
+            const counterSection = document.getElementById('counter-section');
+            if (counterSection) {
+                const observer = new IntersectionObserver((entries) => {
+                    if (entries[0].isIntersecting) {
+                        animateCounters();
+                        observer.disconnect();
+                    }
+                }, { threshold: 0.3 });
+                observer.observe(counterSection);
+            }
+        });
+    </script>
+</body>
+
+</html>
